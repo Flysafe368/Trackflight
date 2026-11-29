@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b36">
+<title>AIRPAZ | Your Journey. Within Reach.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root {
+    --navy:#071b36;
+    --blue:#123d70;
+    --gold:#d6b46a;
+    --white:#fff;
+    --gray:#f2f5f9;
+    --text:#24364b;
+    --muted:#718096;
+    --border:#e3e9f0;
+}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body {
+    font-family:Inter,Arial,sans-serif;
+    background:var(--gray);
+    color:var(--text);
+    line-height:1.6;
+}
+button,input,select {
+    font:inherit;
+}
+button,a {
+    -webkit-tap-highlight-color:transparent;
+}
+button {
+    cursor:pointer;
+}
+a {
+    text-decoration:none;
+}
+.navbar {
+    background:var(--navy);
+    color:white;
+    padding:18px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+.logo {
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:4px;
+    color:var(--gold);
+}
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+.nav-links a {
+    color:white;
+    font-size:13px;
+}
+.nav-links a:hover {
+    color:var(--gold);
+}
+.nav-toggle {
+    display:none;
+    background:transparent;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+.hero {
+    min-height:560px;
+    padding:90px 8%;
+    color:white;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(100deg,rgba(7,27,54,.98),rgba(18,61,112,.78)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content {
+    max-width:720px;
+}
+.eyebrow {
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+.hero h1 {
+    font-size:clamp(38px,6vw,66px);
+    line-height:1.12;
+    margin:18px 0;
+}
+.hero-content>p {
+    max-width:550px;
+    color:#dce5f0;
+    margin-bottom:30px;
+}
+.search-card {
+    background:white;
+    color:var(--navy);
+    padding:25px;
+    max-width:540px;
+    border-radius:12px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+label {
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+input,select {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    outline:none;
+    background:white;
+    color:var(--navy);
+    margin-bottom:15px;
+}
+input:focus,select:focus {
+    border-color:var(--gold);
+}
+.btn {
+    display:inline-block;
+    border:0;
+    border-radius:6px;
+    padding:13px 20px;
+    font-size:12px;
+    font-weight:800;
+    text-align:center;
+    cursor:pointer;
+}
+.btn-gold {
+    background:var(--gold);
+    color:var(--navy);
+}
+.btn-primary {
+    background:var(--navy);
+    color:white;
+}
+.btn-secondary {
+    background:#e7edf4;
+    color:var(--navy);
+}
+.search-card .btn {
+    width:100%;
+}
+.message {
+    font-size:12px;
+    margin-top:10px;
+    color:#b42318;
+}
+.features,.information {
+    padding:65px 7%;
+    text-align:center;
+}
+.features h2,.information h2 {
+    font-size:28px;
+    color:var(--navy);
+}
+.section-intro {
+    color:var(--muted);
+    margin:10px 0 30px;
+}
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    margin-top:30px;
+}
+.feature-card {
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+.feature-icon {
+    color:var(--gold);
+    font-size:35px;
+    margin-bottom:12px;
+}
+.feature-card h3 {
+    color:var(--navy);
+    margin-bottom:10px;
+}
+.feature-card p,.information p {
+    font-size:13px;
+    color:var(--muted);
+    max-width:750px;
+    margin:12px auto;
+}
+.information {
+    background:white;
+}
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    font-size:12px;
+}
+footer p {
+    margin-top:8px;
+    color:#cbd5e1;
+}
+.secret-access {
+    position:fixed;
+    right:8px;
+    bottom:5px;
+    z-index:9999;
+    color:rgba(214,180,106,.12);
+    font-size:8px;
+    cursor:pointer;
+}
+.secret-access:hover {
+    color:var(--gold);
+}
+.page-heading {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:50px 15px;
+}
+.page-heading h1 {
+    font-size:32px;
+    margin:10px 0;
+}
+.page-heading p {
+    color:#cbd5e1;
+    font-size:13px;
+}
+.main-container {
+    max-width:1050px;
+    margin:35px auto;
+    padding:0 18px;
+}
+.panel,.ticket-card,.boarding-card,.login-card,.admin-panel {
+    background:white;
+    border-radius:12px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+    overflow:hidden;
+}
+.ticket-header,.boarding-header {
+    background:var(--navy);
+    color:white;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.ticket-header h2,.boarding-header h2 {
+    color:var(--gold);
+}
+.ticket-body,.boarding-body {
+    padding:28px;
+}
+.status {
+    display:inline-block;
+    background:var(--gold);
+    color:var(--navy);
+    border-radius:30px;
+    padding:7px 13px;
+    font-size:11px;
+    font-weight:800;
+}
+.passenger-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding-bottom:25px;
+    border-bottom:1px solid var(--border);
+}
+.label {
+    color:var(--muted);
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:5px;
+}
+.value {
+    color:var(--navy);
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+.flight-route,.boarding-route {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    text-align:center;
+    align-items:center;
+    padding:32px 0;
+}
+.airport-code {
+    font-size:38px;
+    font-weight:800;
+    color:var(--navy);
+}
+.airport-name {
+    font-size:12px;
+    color:var(--muted);
+}
+.plane {
+    font-size:35px;
+    color:var(--gold);
+}
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    background:#f5f7fa;
+    border-radius:8px;
+    padding:22px;
+}
+.notice {
+    margin-top:20px;
+    padding:15px;
+    background:#fff8e9;
+    border-left:4px solid var(--gold);
+    color:#66552e;
+    font-size:11px;
+}
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+.loading-card,.error-card {
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:10px;
+}
+.error-card {
+    color:#b42318;
+}
+.tracking-info {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+}
+.progress-track {
+    height:9px;
+    background:#e5eaf0;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-fill {
+    height:100%;
+    background:var(--gold);
+}
+#flightMap {
+    height:420px;
+    width:100%;
+    margin-top:25px;
+    border-radius:12px;
+    background:#e5eaf0;
+    z-index:1;
+}
+.boarding-notice {
+    background:#fff1f1;
+    color:#9b2c2c;
+    padding:15px;
+    font-size:12px;
+    margin-top:20px;
+}
+.login-wrapper {
+    min-height:65vh;
+    display:grid;
+    place-items:center;
+    padding:30px 15px;
+}
+.login-card {
+    padding:35px;
+    width:100%;
+    max-width:430px;
+}
+.login-card h2 {
+    color:var(--navy);
+    margin:12px 0;
+}
+.admin-container {
+    max-width:1150px;
+    margin:30px auto;
+    padding:0 18px;
+}
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+.stat-card {
+    background:white;
+    padding:22px;
+    border-radius:10px;
+}
+.stat-card span {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+}
+.stat-card strong {
+    color:var(--navy);
+    font-size:27px;
+}
+.admin-panel {
+    padding:25px;
+    margin-bottom:25px;
+}
+.admin-panel h2 {
+    color:var(--navy);
+    margin-bottom:20px;
+}
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+.form-grid input,.form-grid select {
+    margin-bottom:0;
+}
+.flight-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:16px 0;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+}
+.flight-row strong {
+    color:var(--navy);
+}
+.small-text {
+    font-size:11px;
+    color:var(--muted);
+}
+.hidden {
+    display:none!important;
+}
+@media(max-width:750px) {
+    .feature-grid,.stats-grid {
+        grid-template-columns:1fr 1fr;
+    }
+    .form-grid {
+        grid-template-columns:1fr 1fr;
+    }
+    .tracking-info {
+        grid-template-columns:1fr 1fr;
+    }
+}
+@media(max-width:600px) {
+    .navbar {
+        flex-wrap:wrap;
+        padding:15px 5%;
+    }
+    .nav-toggle {
+        display:block;
+    }
+    .nav-links {
+        display:none;
+        flex-direction:column;
+        width:100%;
+        gap:15px;
+        padding:15px 0;
+    }
+    .nav-links.open {
+        display:flex;
+    }
+    .hero {
+        min-height:520px;
+        padding:65px 6%;
+    }
+    .feature-grid,.stats-grid,.form-grid,
+    .passenger-grid,.tracking-info {
+        grid-template-columns:1fr;
+    }
+    .details-grid {
+        grid-template-columns:1fr 1fr;
+    }
+    .airport-code {
+        font-size:27px;
+    }
+    .ticket-body,.boarding-body {
+        padding:18px;
+    }
+    .ticket-header {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .page-heading h1 {
+        font-size:25px;
+    }
+}
+@media print {
+    .navbar,footer,.page-heading,.actions,.secret-access {
+        display:none!important;
+    }
+    body {
+        background:white;
+    }
+    .main-container {
+        margin:0;
+        max-width:100%;
+    }
+    .ticket-card,.boarding-card {
+        box-shadow:none;
+        border:1px solid #ddd;
+    }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+gracias
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* =========================================
+   AIRPAZ APPLICATION
+========================================= */
+const STORAGE_KEY = "AIRPAZ_FLIGHTS_V1";
+const AUTH_KEY = "AIRPAZ_DEMO_ADMIN_AUTH";
+const DEMO_ADMIN_PASSWORD = "AIRPAZ2026";
+let flightMap = null;
+function escapeHTML(value) {
+    return String(value ?? "Not Available").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+function normalizeId(value) {
+    return String(value || "").trim().toUpperCase();
+}
+function getFlights() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+function saveFlights(flights) {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(flights));
+}
+function getFlight(id) {
+    return getFlights().find(f =>
+        normalizeId(f.flight_id) === normalizeId(id)
+    );
+}
+function getCurrentFlight() {
+    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+    return getFlight(params.get("flightId"));
+}
+function navigate(page,id="") {
+    let route = "#" + page;
+    if(id) {
+        route += "?flightId=" + encodeURIComponent(id);
+    }
+    location.hash = route;
+}
+function getRoute() {
+    return location.hash.replace(/^#/,"").split("?")[0] || "home";
+}
+function showError(message) {
+    return `
+        <div class="error-card">
+            <h2>Information Unavailable</h2>
+            <p>${escapeHTML(message)}</p>
+            <br>
+            <button class="btn btn-primary" onclick="navigate('home')">
+                Return Home
+            </button>
+        </div>
+    `;
+}
+function header() {
+    return `
+    <header class="navbar">
+        <a href="#" onclick="navigate('home');return false;" class="logo">AIRPAZ</a>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" onclick="navigate('home')">Home</a>
+            <a href="#about" onclick="navigate('about')">About</a>
+            <a href="#help" onclick="navigate('help')">Help</a>
+        </nav>
+    </header>`;
+}
+function footer() {
+    return `
+    <footer>
+        <div class="logo">AIRPAZ</div>
+        <p>Your Journey. Within Reach.</p>
+        <p>© 2026 AIRPAZ. All rights reserved.</p>
+    </footer>`;
+}
+function toggleMenu() {
+    document.getElementById("navLinks")?.classList.toggle("open");
+}
+/* =========================================
+   HOMEPAGE
+========================================= */
+function homePage() {
+    return `
+    ${header()}
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR JOURNEY. WITHIN REACH.</span>
+            <h1>Travel with confidence.</h1>
+            <p>
+                Access your passenger flight information,
+                view your journey and follow your flight progress
+                with AIRPAZ.
+            </p>
+            <div class="search-card">
+                <label for="flightSearch">ENTER YOUR FLIGHT ID</label>
+                <input
+                    id="flightSearch"
+                    type="text"
+                    placeholder="Enter your Flight ID"
+                    autocomplete="off"
+                >
+                <button class="btn btn-gold"
+                onclick="searchFlight()">
+                    Search Flight →
+                </button>
+                <p id="searchMessage" class="message"></p>
+            </div>
+        </div>
+    </section>
+    <section class="features">
+        <h2>Your journey, simplified.</h2>
+        <p class="section-intro">
+            Everything you need to access your flight information.
+        </p>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">✈</div>
+                <h3>Flight Information</h3>
+                <p>Retrieve your passenger and journey details using your Flight ID.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Flight Tracking</h3>
+                <p>View recorded flight routes and movement updates.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">▤</div>
+                <h3>Digital Boarding Pass</h3>
+                <p>Access and print your demonstration boarding-pass information.</p>
+            </article>
+        </div>
+    </section>
+    <section class="information" id="about">
+        <h2>About AIRPAZ</h2>
+        <p>
+            AIRPAZ is an independent flight-information platform
+            designed to make passenger journey information accessible
+            through a simple Flight ID search.
+        </p>
+    </section>
+    <section class="information" id="help">
+        <h2>Need Assistance?</h2>
+        <p>
+            Enter the Flight ID provided to you.
+            If the ID is not recognized, check the characters and try again.
+        </p>
+    </section>
+    ${footer()}
+    `;
+}
+function searchFlight() {
+    const input = document.getElementById("flightSearch");
+    const message = document.getElementById("searchMessage");
+    const id = normalizeId(input.value);
+    if(!id) {
+        message.textContent = "Please enter your Flight ID.";
+        return;
+    }
+    if(!getFlight(id)) {
+        message.textContent = "Flight ID not found. Please check and try again.";
+        return;
+    }
+    navigate("ticket",id);
+}
+/* =========================================
+   PASSENGER TICKET
+========================================= */
+function ticketPage() {
+    const flight = getCurrentFlight();
+    if(!flight) {
+        return `${header()}
+        <section class="page-heading">
+            <h1>Passenger Ticket</h1>
+        </section>
+        <main class="main-container">
+            ${showError("A valid Flight ID is required. Please return to the homepage and search again.")}
+        </main>
+        ${footer()}`;
+    }
+    return `
+    ${header()}
+    <section class="page-heading">
+        <span class="eyebrow">PASSENGER INFORMATION</span>
+        <h1>Your Flight Ticket</h1>
+        <p>View your recorded passenger and flight information.</p>
+    </section>
+    <main class="main-container">
+        <section class="ticket-card">
+            <div class="ticket-header">
+                <div>
+                    <div class="logo">AIRPAZ</div>
+                    <h2>Passenger Flight Ticket</h2>
+                </div>
+                <span class="status">${escapeHTML(flight.flight_status)}</span>
+            </div>
+            <div class="ticket-body">
+                <div class="passenger-grid">
+                    <div>
+                        <div class="label">Passenger Name</div>
+                        <div class="value">${escapeHTML(flight.passenger_name)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Flight ID</div>
+                        <div class="value">${escapeHTML(flight.flight_id)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Booking Reference</div>
+                        <div class="value">${escapeHTML(flight.booking_reference)}</div>
+                    </div>
+                </div>
+                <div class="flight-route">
+                    <div>
+                        <div class="airport-code">${escapeHTML(flight.departure_code)}</div>
+                        <div class="airport-name">${escapeHTML(flight.departure_airport)}</div>
+                        <div class="airport-name">${escapeHTML(flight.departure_city)}, ${escapeHTML(flight.departure_country)}</div>
+                    </div>
+                    <div class="plane">✈</div>
+                    <div>
+                        <div class="airport-code">${escapeHTML(flight.arrival_code)}</div>
+                        <div class="airport-name">${escapeHTML(flight.arrival_airport)}</div>
+                        <div class="airport-name">${escapeHTML(flight.arrival_city)}, ${escapeHTML(flight.arrival_country)}</div>
+                    </div>
+                </div>
+                <div class="passenger-grid">
+                    <div>
+                        <div class="label">Departure</div>
+                        <div class="value">${escapeHTML(flight.departure_time)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Arrival</div>
+                        <div class="value">${escapeHTML(flight.arrival_time)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Flight Date</div>
+                        <div class="value">${escapeHTML(flight.flight_date)}</div>
+                    </div>
+                </div>
+                <br>
+                <div class="details-grid">
+                    <div>
+                        <div class="label">Seat</div>
+                        <div class="value">${escapeHTML(flight.seat_number)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Terminal</div>
+                        <div class="value">${escapeHTML(flight.terminal)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Gate</div>
+                        <div class="value">${escapeHTML(flight.gate)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Boarding Time</div>
+                        <div class="value">${escapeHTML(flight.boarding_time)}</div>
+                    </div>
+                </div>
+                <div class="notice">
+                    
+    Verify all travel arrangements with the neflre boarding with the airline.
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary"
+                    onclick="window.print()">Print Ticket</button>
+                    <button class="btn btn-gold"
+                    onclick="navigate('boarding','${escapeHTML(flight.flight_id)}')">
+                    Boarding Pass</button>
+                    <button class="btn btn-primary"
+                    onclick="navigate('tracking','${escapeHTML(flight.flight_id)}')">
+                    Track Flight</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    ${footer()}
+    `;
+}
+/* =========================================
+   BOARDING PASS
+========================================= */
+function boardingPage() {
+    const flight = getCurrentFlight();
+    if(!flight) {
+        return `${header()}
+        <section class="page-heading"><h1>Boarding Pass</h1></section>
+        <main class="main-container">
+        ${showError("A valid Flight ID is required.")}
+        </main>
+        ${footer()}`;
+    }
+    return `
+    ${header()}
+    <section class="page-heading">
+        <span class="eyebrow">PASSENGER DOCUMENT</span>
+        <h1>Digital Boarding Pass</h1>
+    </section>
+    <main class="main-container">
+        <section class="boarding-card">
+            <div class="boarding-header">
+                <div>
+                    <div class="logo">AIRPAZ</div>
+                    <h2>Passenger Boarding Pass</h2>
+                </div>
+                <span class="status">${escapeHTML(flight.flight_status)}</span>
+            </div>
+            <div class="boarding-body">
+                <div class="passenger-grid">
+                    <div>
+                        <div class="label">Passenger</div>
+                        <div class="value">${escapeHTML(flight.passenger_name)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Flight ID</div>
+                        <div class="value">${escapeHTML(flight.flight_id)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Booking Reference</div>
+                        <div class="value">${escapeHTML(flight.booking_reference)}</div>
+                    </div>
+                </div>
+                <div class="boarding-route">
+                    <div>
+                        <div class="airport-code">${escapeHTML(flight.departure_code)}</div>
+                        <div class="airport-name">${escapeHTML(flight.departure_airport)}</div>
+                    </div>
+                    <div class="plane">✈</div>
+                    <div>
+                        <div class="airport-code">${escapeHTML(flight.arrival_code)}</div>
+                        <div class="airport-name">${escapeHTML(flight.arrival_airport)}</div>
+                    </div>
+                </div>
+                <div class="details-grid">
+                    <div>
+                        <div class="label">Date</div>
+                        <div class="value">${escapeHTML(flight.flight_date)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Departure</div>
+                        <div class="value">${escapeHTML(flight.departure_time)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Arrival</div>
+                        <div class="value">${escapeHTML(flight.arrival_time)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Seat</div>
+                        <div class="value">${escapeHTML(flight.seat_number)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Terminal</div>
+                        <div class="value">${escapeHTML(flight.terminal)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Gate</div>
+                        <div class="value">${escapeHTML(flight.gate)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Boarding Time</div>
+                        <div class="value">${escapeHTML(flight.boarding_time)}</div>
+                    </div>
+                    <div>
+                        <div class="label">Flight Number</div>
+                        <div class="value">${escapeHTML(flight.airline_flight_number)}</div>
+                    </div>
+                </div>
+                <div class="boarding-notice">
+                    Please make sure you arrive on time
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary"
+                    onclick="window.print()">Print Boarding Pass</button>
+                    <button class="btn btn-secondary"
+                    onclick="navigate('ticket','${escapeHTML(flight.flight_id)}')">
+                    Back to Ticket</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    ${footer()}
+    `;
+}
+/* =========================================
+   FLIGHT TRACKING
+========================================= */
+function trackingPage() {
+    const flight = getCurrentFlight();
+    if(!flight) {
+        return `${header()}
+        <section class="page-heading"><h1>Flight Tracking</h1></section>
+        <main class="main-container">
+        ${showError("A valid Flight ID is required to access tracking information.")}
+        </main>
+        ${footer()}`;
+    }
+    const progress = Math.max(0,Math.min(100,Number(flight.progress)||0));
+    return `
+    ${header()}
+    <section class="page-heading">
+        <span class="eyebrow">JOURNEY MONITORING</span>
+        <h1>Flight Tracking</h1>
+        <p>Recorded flight route and movement information.</p>
+    </section>
+    <main class="main-container">
+        <div class="tracking-info">
+            <div>
+                <div class="label">Flight ID</div>
+                <div class="value">${escapeHTML(flight.flight_id)}</div>
+            </div>
+            <div>
+                <div class="label">Flight Status</div>
+                <div class="value">${escapeHTML(flight.flight_status)}</div>
+            </div>
+            <div>
+                <div class="label">Estimated Arrival</div>
+                <div class="value">${escapeHTML(flight.estimated_arrival)}</div>
+            </div>
+            <div>
+                <div class="label">Distance Travelled</div>
+                <div class="value">${escapeHTML(flight.distance_travelled)} km</div>
+            </div>
+            <div>
+                <div class="label">Remaining Distance</div>
+                <div class="value">${escapeHTML(flight.remaining_distance)} km</div>
+            </div>
+            <div>
+                <div class="label">Flight Progress</div>
+                <div class="value">${progress}%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:${progress}%"></div>
+                </div>
+            </div>
+        </div>
+        <div id="flightMap"></div>
+        <div class="actions">
+            <button class="btn btn-primary"
+            onclick="navigate('ticket','${escapeHTML(flight.flight_id)}')">
+            Back to Ticket</button>
+        </div>
+        <div class="notice">
+            Aircraft positions and progress are manually recorded demonstration data.
+            They are not verified live aircraft positions.
+        </div>
+    </main>
+    ${footer()}
+    `;
+}
+function initializeMap() {
+    const flight = getCurrentFlight();
+    const mapElement = document.getElementById("flightMap");
+    if(!flight || !mapElement) return;
+    const coords = [
+        Number(flight.latitude),
+        Number(flight.longitude),
+        Number(flight.departure_latitude),
+        Number(flight.departure_longitude),
+        Number(flight.arrival_latitude),
+        Number(flight.arrival_longitude)
+    ];
+    if(!coords.every(Number.isFinite) ||
+       Math.abs(coords[0])>90 ||
+       Math.abs(coords[1])>180 ||
+       Math.abs(coords[2])>90 ||
+       Math.abs(coords[3])>180 ||
+       Math.abs(coords[4])>90 ||
+       Math.abs(coords[5])>180) {
+        mapElement.textContent = "Valid map coordinates are not available.";
+        return;
+    }
+    if(typeof L === "undefined") {
+        mapElement.textContent = "Map service could not be loaded.";
+        return;
+    }
+    if(flightMap) {
+        flightMap.remove();
+        flightMap = null;
+    }
+    const map = L.map(mapElement).setView([coords[0],coords[1]],5);
+    flightMap = map;
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        attribution:"© OpenStreetMap contributors"
+    }).addTo(map);
+    L.marker([coords[2],coords[3]])
+        .addTo(map)
+        .bindPopup("Departure: "+escapeHTML(flight.departure_code));
+    L.marker([coords[4],coords[5]])
+        .addTo(map)
+        .bindPopup("Arrival: "+escapeHTML(flight.arrival_code));
+    L.marker([coords[0],coords[1]])
+        .addTo(map)
+        .bindPopup("Recorded aircraft position");
+    const route = L.polyline([
+        [coords[2],coords[3]],
+        [coords[4],coords[5]]
+    ],{
+        color:"#123d70",
+        weight:3,
+        dashArray:"7,8"
+    }).addTo(map);
+    map.fitBounds(route.getBounds(),{padding:[30,30]});
+    setTimeout(()=>map.invalidateSize(),150);
+}
+/* =========================================
+   ADMIN LOGIN
+========================================= */
+function adminLogin(event) {
+    event.preventDefault();
+    const password = document.getElementById("adminPassword").value;
+    if(password === DEMO_ADMIN_PASSWORD) {
+        sessionStorage.setItem(AUTH_KEY,"true");
+        navigate("admin");
+    } else {
+        document.getElementById("loginMessage").textContent =
+            "Incorrect administrator password.";
+    }
+}
+function adminLoginPage() {
+    return `
+    ${header()}
+    <main class="login-wrapper">
+        <div class="login-card">
+            <div class="logo">AIRPAZ</div>
+            <span class="eyebrow">PRIVATE ADMINISTRATION</span>
+            <h2>Administrator Login</h2>
+            <p class="small-text">Sign in to manage flight records.</p>
+            <form onsubmit="adminLogin(event)">
+                <label>Administrator Password</label>
+                <input type="password" id="adminPassword"
+                placeholder="Enter administrator password" required>
+                <button class="btn btn-gold" style="width:100%">
+                    Secure Login →
+                </button>
+            </form>
+            <p id="loginMessage" class="message"></p>
+        </div>
+    </main>
+    ${footer()}
+    `;
+}
+function adminLogout() {
+    sessionStorage.removeItem(AUTH_KEY);
+    navigate("admin-login");
+}
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
+function generateFlightId() {
+    let id;
+    do {
+        id = "AIRPAZ-" +
+            Math.floor(1000+Math.random()*9000) +
+            "-" +
+            Math.floor(100+Math.random()*900);
+    } while(getFlight(id));
+    return id;
+}
+function adminPage() {
+    if(sessionStorage.getItem(AUTH_KEY)!=="true") {
+        return adminLoginPage();
+    }
+    const flights = getFlights();
+    return `
+    ${header()}
+    <section class="page-heading">
+        <span class="eyebrow">PRIVATE ADMINISTRATION</span>
+        <h1>Flight Management</h1>
+        <p>Create, edit and manage flight records.</p>
+    </section>
+    <main class="admin-container">
+        <div class="actions" style="margin-bottom:20px">
+            <button class="btn btn-primary" onclick="adminLogout()">
+                Logout
+            </button>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Total Flights</span>
+                <strong>${flights.length}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Scheduled</span>
+                <strong>${flights.filter(f=>f.flight_status==="Scheduled").length}</strong>
+            </div>
+            <div class="stat-card">
+                <span>In Flight</span>
+                <strong>${flights.filter(f=>f.flight_status==="In Flight").length}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Landed</span>
+                <strong>${flights.filter(f=>f.flight_status==="Landed").length}</strong>
+            </div>
+        </div>
+        <section class="admin-panel">
+            <h2>Create or Edit Flight</h2>
+            <form id="flightForm" onsubmit="saveFlight(event)">
+                <div class="form-grid">
+                    ${field("passengerName","Passenger Name","text",true)}
+                    ${field("flightId","Flight ID","text",true)}
+                    ${field("bookingReference","Booking Reference")}
+                    ${field("seatNumber","Seat Number")}
+                    ${field("departureAirport","Departure Airport","text",true)}
+                    ${field("departureCode","Departure Code","text",true)}
+                    ${field("departureCity","Departure City")}
+                    ${field("departureCountry","Departure Country")}
+                    ${field("arrivalAirport","Arrival Airport","text",true)}
+                    ${field("arrivalCode","Arrival Code","text",true)}
+                    ${field("arrivalCity","Arrival City")}
+                    ${field("arrivalCountry","Arrival Country")}
+                    ${field("flightDate","Flight Date","date",true)}
+                    ${field("departureTime","Departure Time","time")}
+                    ${field("arrivalTime","Arrival Time","time")}
+                    ${field("airlineFlightNumber","Airline Flight Number")}
+                    ${field("terminal","Terminal")}
+                    ${field("gate","Gate")}
+                    ${field("boardingTime","Boarding Time","time")}
+                    <div>
+                        <label>Flight Status</label>
+                        <select id="flightStatus">
+                            <option>Scheduled</option>
+                            <option>Boarding</option>
+                            <option>Departed</option>
+                            <option>In Flight</option>
+                            <option>Delayed</option>
+                            <option>Diverted</option>
+                            <option>Landed</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </div>
+                    ${field("latitude","Current Latitude","number")}
+                    ${field("longitude","Current Longitude","number")}
+                    ${field("progress","Progress (%)","number")}
+                    ${field("distanceTravelled","Distance Travelled (km)","number")}
+                    ${field("remainingDistance","Remaining Distance (km)","number")}
+                    ${field("estimatedArrival","Estimated Arrival","time")}
+                    ${field("departureLatitude","Departure Latitude","number")}
+                    ${field("departureLongitude","Departure Longitude","number")}
+                    ${field("arrivalLatitude","Arrival Latitude","number")}
+                    ${field("arrivalLongitude","Arrival Longitude","number")}
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn btn-gold">Save Flight</button>
+                    <button type="button" class="btn btn-secondary"
+                    onclick="clearFlightForm()">Clear Form</button>
+                    <button type="button" class="btn btn-primary"
+                    onclick="createNewFlight()">Generate Flight ID</button>
+                </div>
+                <p id="adminMessage" class="message"></p>
+            </form>
+        </section>
+        <section class="admin-panel">
+            <h2>Existing Flight Records</h2>
+            <div id="flightList"></div>
+        </section>
+    </main>
+    ${footer()}
+    `;
+}
+function field(id,label,type="text",required=false) {
+    return `
+    <div>
+        <label for="${id}">${label}</label>
+        <input id="${id}" type="${type}"
+        ${required?"required":""}
+        ${type==="number"?'step="any"':""}>
+    </div>`;
+}
+function createNewFlight() {
+    document.getElementById("flightId").value = generateFlightId();
+}
+function clearFlightForm() {
+    document.getElementById("flightForm").reset();
+}
+function saveFlight(event) {
+    event.preventDefault();
+    if(sessionStorage.getItem(AUTH_KEY)!=="true") return;
+    const get = id => document.getElementById(id).value.trim();
+    const id = normalizeId(get("flightId"));
+    if(!/^AIRPAZ-\d{4}-\d{3}$/.test(id)) {
+        document.getElementById("adminMessage").textContent =
+            "Flight ID must follow AIRPAZ-XXXX-XXX format.";
+        return;
+    }
+    const old = getFlight(id);
+    const number = id => {
+        const value = get(id);
+        return value==="" ? (old?.[id] ?? 0) : Number(value);
+    };
+    const flight = {
+        flight_id:id,
+        passenger_name:get("passengerName"),
+        booking_reference:get("bookingReference")||"Not Available",
+        seat_number:get("seatNumber")||"Not Available",
+        departure_airport:get("departureAirport"),
+        departure_code:get("departureCode").toUpperCase(),
+        departure_city:get("departureCity")||"Not Available",
+        departure_country:get("departureCountry")||"Not Available",
+        arrival_airport:get("arrivalAirport"),
+        arrival_code:get("arrivalCode").toUpperCase(),
+        arrival_city:get("arrivalCity")||"Not Available",
+        arrival_country:get("arrivalCountry")||"Not Available",
+        flight_date:get("flightDate"),
+        departure_time:get("departureTime")||"Not Available",
+        arrival_time:get("arrivalTime")||"Not Available",
+        airline_flight_number:get("airlineFlightNumber")||"Not Available",
+        terminal:get("terminal")||"Not Available",
+        gate:get("gate")||"Not Available",
+        boarding_time:get("boardingTime")||"Not Available",
+        flight_status:get("flightStatus"),
+        latitude:number("latitude"),
+        longitude:number("longitude"),
+        progress:Math.max(0,Math.min(100,number("progress"))),
+        distance_travelled:number("distanceTravelled"),
+        remaining_distance:number("remainingDistance"),
+        estimated_arrival:get("estimatedArrival")||"Not Available",
+        departure_latitude:number("departureLatitude"),
+        departure_longitude:number("departureLongitude"),
+        arrival_latitude:number("arrivalLatitude"),
+        arrival_longitude:number("arrivalLongitude")
+    };
+    const flights = getFlights();
+    const index = flights.findIndex(f=>normalizeId(f.flight_id)===id);
+    if(index>=0) {
+        flights[index]=flight;
+    } else {
+        flights.push(flight);
+    }
+    saveFlights(flights);
+    document.getElementById("adminMessage").textContent =
+        "Flight record saved successfully in this browser.";
+    renderFlightList();
+}
+function renderFlightList() {
+    const list = document.getElementById("flightList");
+    if(!list) return;
+    const flights = getFlights();
+    if(!flights.length) {
+        list.innerHTML="<p>No flight records available.</p>";
+        return;
+    }
+    list.innerHTML = flights.map(f=>`
+        <div class="flight-row">
+            <div>
+                <strong>${escapeHTML(f.flight_id)}</strong><br>
+                ${escapeHTML(f.passenger_name)}<br>
+                <span class="small-text">${escapeHTML(f.flight_status)}</span>
+            </div>
+            <div class="actions">
+                <button class="btn btn-primary"
+                onclick="editFlight('${escapeHTML(f.flight_id)}')">
+                Edit</button>
+                <button class="btn btn-secondary"
+                onclick="deleteFlight('${escapeHTML(f.flight_id)}')">
+                Delete</button>
+            </div>
+        </div>
+    `).join("");
+}
+function editFlight(id) {
+    const flight = getFlight(id);
+    if(!flight) return;
+    const mapping = {
+        passengerName:"passenger_name",
+        flightId:"flight_id",
+        bookingReference:"booking_reference",
+        seatNumber:"12",
+        departureAirport:"departure_airport",
+        departureCode:"departure_code",
+        departureCity:"departure_city",
+        departureCountry:"departure_country",
+        arrivalAirport:"arrival_airport",
+        arrivalCode:"arrival_code",
+        arrivalCity:"arrival_city",
+        arrivalCountry:"arrival_country",
+        flightDate:"flight_date",
+        departureTime:"departure_time",
+        arrivalTime:"arrival_time",
+        airlineFlightNumber:"airline_flight_number",
+        terminal:"terminal",
+        gate:"gate",
+        boardingTime:"boarding_time",
+        flightStatus:"flight_status",
+        latitude:"latitude",
+        longitude:"longitude",
+        progress:"progress",
+        distanceTravelled:"distance_travelled",
+        remainingDistance:"remaining_distance",
+        estimatedArrival:"estimated_arrival",
+        departureLatitude:"departure_latitude",
+        departureLongitude:"departure_longitude",
+        arrivalLatitude:"arrival_latitude",
+        arrivalLongitude:"arrival_longitude"
+    };
+    Object.entries(mapping).forEach(([input,key])=>{
+        const element=document.getElementById(input);
+        if(element) element.value=flight[key]??"";
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function deleteFlight(id) {
+    if(!confirm("Delete this flight record?")) return;
+    saveFlights(getFlights().filter(f=>
+        normalizeId(f.flight_id)!==normalizeId(id)
+    ));
+    renderFlightList();
+}
+/* =========================================
+   INITIAL DEMONSTRATION RECORD
+========================================= */
+function seedDemoFlight() {
+    const id="AIRPAZ-7622-965";
+    if(getFlight(id)) return;
+    const flights=getFlights();
+    flights.push({
+        flight_id:id,
+        passenger_name:"Olivia Tennyson",
+        booking_reference:"APZ7KQ",
+        seat_number:"26",
+        departure_airport:"Reus Airport",
+        departure_code:"REU",
+        departure_city:"Reus",
+        departure_country:"Spain",
+        arrival_airport:"Amsterdam Schiphol Airport",
+        arrival_code:"AMS",
+        arrival_city:"Amsterdam",
+        arrival_country:"Netherlands",
+        flight_date:"2026-11-30",
+        departure_time:"09:20",
+        arrival_time:"11:40",
+        airline_flight_number:"12",
+        terminal:" Available",
+        gate:"Not Available",
+        boarding_time:"9:05",
+        flight_status:"Scheduled",
+        progress:0,
+        distance_travelled:0,
+        remaining_distance:1235,
+        estimated_arrival:"11:40",
+        latitude:41.1474,
+        longitude:1.1672,
+        departure_latitude:41.1474,
+        departure_longitude:1.1672,
+        arrival_latitude:52.3105,
+        arrival_longitude:4.7683
+    });
+    saveFlights(flights);
+}
+/* =========================================
+   APPLICATION ROUTING
+========================================= */
+function renderApp() {
+    const route=getRoute();
+    const app=document.getElementById("app");
+    if(flightMap) {
+        flightMap.remove();
+        flightMap=null;
+    }
+    switch(route) {
+        case "home":
+            app.innerHTML=homePage();
+            break;
+        case "ticket":
+            app.innerHTML=ticketPage();
+            break;
+        case "boarding":
+            app.innerHTML=boardingPage();
+            break;
+        case "tracking":
+            app.innerHTML=trackingPage();
+            setTimeout(initializeMap,100);
+            break;
+        case "admin-login":
+            app.innerHTML=adminLoginPage();
+            break;
+        case "admin":
+            if(sessionStorage.getItem(AUTH_KEY)!=="true") {
+                navigate("admin-login");
+                return;
+            }
+            app.innerHTML=adminPage();
+            renderFlightList();
+            break;
+        case "about":
+            app.innerHTML=header()+`
+                <section class="page-heading">
+                    <h1>About AIRPAZ</h1>
+                    <p>Your Journey. Within Reach.</p>
+                </section>
+                <section class="information">
+                    <h2>Who We Are</h2>
+                    <p>AIRPAZ is an independent flight-information platform.</p>
+                </section>`+footer();
+            break;
+        case "help":
+            app.innerHTML=header()+`
+                <section class="page-heading">
+                    <h1>Help Center</h1>
+                </section>
+                <section class="information">
+                    <h2>Flight ID Assistance</h2>
+                    <p>Return to the homepage and enter your Flight ID manually.</p>
+                </section>`+footer();
+            break;
+        default:
+            navigate("home");
+            return;
+    }
+    window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",renderApp);
+document.addEventListener("DOMContentLoaded",function() {
+    seedDemoFlight();
+    renderApp();
+});
+</script>
+</body>
+</html>
